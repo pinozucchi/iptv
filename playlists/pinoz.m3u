@@ -1,4 +1,4 @@
-#EXTM3U url-tvg="https://raw.githubusercontent.com/pinozucchi/epg/main/epgs/light-epg.xml.gz,https://epg-guide.com/wltv.gz,https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,https://iptv-epg.org/files/epg-tjnjhcusad.xml.gz"
+#EXTM3U url-tvg="https://epg-guide.com/wltv.gz,https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,https://iptv-epg.org/files/epg-tjnjhcusad.xml.gz,https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/it.xml.gz,https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/SamsungTVPlus/it.xml.gz"
 #EXTINF:-1 tvg-id="rai1" tvg-logo="https://i.imgur.com/CAx7yRm.png" group-title="Nazionali",Rai 1
 https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="rai2" tvg-logo="https://i.imgur.com/zA0PTcs.png" group-title="Nazionali",Rai 2
