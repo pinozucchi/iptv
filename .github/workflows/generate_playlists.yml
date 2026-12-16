@@ -38,10 +38,11 @@ jobs:
           python -m pip install --upgrade pip
           # Added urllib3 as it's required by your script's SSL configuration
           pip install requests beautifulsoup4 lxml urllib3
-
-      - name: Run Playlist Generation Script
-        run: python generate_playlists.py
-
+      - name: Aggiorna playlist M3U
+        env:
+          URL_LISTA_ESTERNA_CM: ${{ secrets.URL_LISTA_ESTERNA_CM }}
+          run: python generate_playlists.py
+      
       - name: Fix Tubi EPG URL (The TiviMate Fix)
         run: |
           # Dynamically builds the full URL to your XML file on GitHub
