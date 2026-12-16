@@ -10,14 +10,12 @@ from urllib.parse import urlsplit, urlunsplit
 import requests
 import urllib3
 
-# Disabilita gli avvisi per richieste non verificate
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # --- Configurazione ---
 CARTELLA_OUTPUT = "playlists"
 FILE_UNICO_PINOZ = "pinoz.m3u"
 ENV_URL_LISTA_ESTERNA_CM = "URL_LISTA_ESTERNA_CM"
-# Imposta un URL https://... solo in locale se non usi la variabile d'ambiente / GitHub Secret
 URL_LISTA_ESTERNA_CM_FALLBACK = None
 FILE_LISTA_ESTERNA_CM = "esterna_cm.m3u"
 
@@ -30,10 +28,13 @@ REGIONE_TARGET = "it"
 NOME_PAESE = "Italia"
 
 URL_EPG_IT = ",".join([
-    "https://raw.githubusercontent.com/pinozucchi/epg/main/epgs/light-epg.xml.gz"
+    "https://epg-guide.com/wltv.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
+    "https://iptv-epg.org/files/epg-tjnjhcusad.xml.gz",
+    "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/it.xml.gz",
+    "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/SamsungTVPlus/it.xml.gz",
 ])
 
-# Traduzione / normalizzazione delle categorie in italiano
 MAPPA_GRUPPI_IT = {
     "News": "Notizie",
     "News & Opinion": "Notizie",
@@ -69,7 +70,7 @@ logger = logging.getLogger(__name__)
 # --- Funzioni di Supporto ---
 
 def maschera_url_log(url):
-    """Rimuove la query string dall'URL per evitare di esporre token nei log."""
+    """Nasconde la query string nei log per non esporre eventuali token."""
     try:
         parti = urlsplit(url)
         if parti.query:
@@ -80,29 +81,19 @@ def maschera_url_log(url):
 
 
 def risolvi_url_lista_esterna():
-    """Legge l'URL da variabile d'ambiente / GitHub Secret con fallback opzionale."""
+    """Restituisce l'URL della lista esterna da variabile d'ambiente o fallback."""
     valore_env = os.getenv(ENV_URL_LISTA_ESTERNA_CM)
     if valore_env is not None:
         candidato = valore_env.strip().strip('"').strip("'")
         if candidato.startswith(("http://", "https://")):
-            logger.info(
-                f"Lista esterna: URL caricato da variabile d'ambiente '{ENV_URL_LISTA_ESTERNA_CM}'."
-            )
+            logger.info(f"Lista esterna: URL caricato da '{ENV_URL_LISTA_ESTERNA_CM}'.")
             return candidato
-        logger.warning(
-            f"Lista esterna: valore non valido in '{ENV_URL_LISTA_ESTERNA_CM}'; "
-            "verifico il fallback."
-        )
-    else:
-        logger.info(
-            f"Lista esterna: variabile '{ENV_URL_LISTA_ESTERNA_CM}' non impostata; "
-            "verifico il fallback."
-        )
+        logger.warning(f"Lista esterna: valore non valido in '{ENV_URL_LISTA_ESTERNA_CM}'.")
 
     if isinstance(URL_LISTA_ESTERNA_CM_FALLBACK, str):
-        fallback_pulito = URL_LISTA_ESTERNA_CM_FALLBACK.strip().strip('"').strip("'")
-        if fallback_pulito.startswith(("http://", "https://")):
-            return fallback_pulito
+        fallback = URL_LISTA_ESTERNA_CM_FALLBACK.strip().strip('"').strip("'")
+        if fallback.startswith(("http://", "https://")):
+            return fallback
 
     logger.warning("Lista esterna: nessun URL valido disponibile.")
     return None
@@ -113,14 +104,13 @@ def assicura_cartella_output():
 
 
 def fotografa_file(prefissi):
-    """Restituisce l'insieme dei file esistenti in CARTELLA_OUTPUT con i prefissi indicati."""
-    esistenti = set()
     if not os.path.exists(CARTELLA_OUTPUT):
-        return esistenti
-    for nome_file in os.listdir(CARTELLA_OUTPUT):
-        if any(nome_file.startswith(p) for p in prefissi):
-            esistenti.add(nome_file)
-    return esistenti
+        return set()
+    return {
+        nome
+        for nome in os.listdir(CARTELLA_OUTPUT)
+        if any(nome.startswith(p) for p in prefissi)
+    }
 
 
 def rimuovi_file(nomi_file):
@@ -139,7 +129,6 @@ def scarica_url(
     is_json=True,
     is_gzipped=False,
     headers=None,
-    stream=False,
     tentativi=3,
     maschera_query_log=False,
 ):
@@ -147,9 +136,7 @@ def scarica_url(
     url_log = maschera_url_log(url) if maschera_query_log else url
     for i in range(tentativi):
         try:
-            risposta = requests.get(
-                url, headers=headers, timeout=TIMEOUT_RICHIESTA, stream=stream
-            )
+            risposta = requests.get(url, headers=headers, timeout=TIMEOUT_RICHIESTA)
             if risposta.status_code == 429:
                 attesa = (i + 1) * 10 + random.uniform(0, 5)
                 logger.warning(f"Troppe richieste (429) su {url_log}. Attesa di {attesa:.1f}s...")
@@ -160,12 +147,12 @@ def scarica_url(
             if is_gzipped:
                 try:
                     with gzip.GzipFile(fileobj=BytesIO(contenuto), mode="rb") as f:
-                        contenuto = f.read().decode("utf-8")
+                        testo = f.read().decode("utf-8")
                 except (OSError, gzip.BadGzipFile):
-                    contenuto = contenuto.decode("utf-8")
+                    testo = contenuto.decode("utf-8", errors="replace")
             else:
-                contenuto = contenuto.decode("utf-8", errors="replace")
-            return json.loads(contenuto) if is_json else contenuto
+                testo = contenuto.decode("utf-8", errors="replace")
+            return json.loads(testo) if is_json else testo
         except Exception as e:
             logger.warning(f"Download fallito da {url_log} (tentativo {i + 1}/{tentativi}): {e}")
             if i < tentativi - 1:
@@ -199,7 +186,6 @@ def formatta_extinf(channel_id, tvg_id, tvg_chno, tvg_name, tvg_logo, group_titl
 
 
 def estrai_voci_m3u(nome_file):
-    """Legge un file M3U in CARTELLA_OUTPUT e restituisce una lista di tuple (blocco_extinf, url)."""
     percorso = os.path.join(CARTELLA_OUTPUT, nome_file)
     if not os.path.isfile(percorso):
         return []
@@ -229,7 +215,6 @@ def estrai_voci_m3u(nome_file):
 # --- Generatori Servizi ---
 
 def genera_m3u_esterna_cm():
-    """Scarica e salva la lista M3U esterna da inserire prima dei canali generati."""
     logger.info("Avvio download playlist M3U esterna...")
     url_esterna = risolvi_url_lista_esterna()
     if not url_esterna:
@@ -250,10 +235,10 @@ def genera_m3u_esterna_cm():
         contenuto_normalizzato = "#EXTM3U\n" + contenuto_normalizzato.lstrip()
 
     scrivi_file_m3u(FILE_LISTA_ESTERNA_CM, contenuto_normalizzato)
-    conteggio_canali = sum(
+    conteggio = sum(
         1 for riga in contenuto_normalizzato.splitlines() if riga.strip().startswith("#EXTINF:")
     )
-    logger.info(f"Lista esterna: salvati {conteggio_canali} canali in {FILE_LISTA_ESTERNA_CM}.")
+    logger.info(f"Lista esterna: salvati {conteggio} canali in {FILE_LISTA_ESTERNA_CM}.")
     return FILE_LISTA_ESTERNA_CM
 
 
@@ -301,35 +286,26 @@ def genera_m3u_pluto_it():
 
     dati_regione = dati["regions"].get(REGIONE_TARGET, {}).get("channels", {})
     if not dati_regione:
-        logger.warning(f"Pluto TV: nessun canale trovato per la regione '{REGIONE_TARGET}'.")
+        logger.warning(f"Pluto TV: nessun canale trovato per '{REGIONE_TARGET}'.")
         return None
 
-    righe_output = [
+    righe = [
         f'#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/{REGIONE_TARGET}.xml.gz"\n'
     ]
-
-    canali_ordinati = sorted(
-        dati_regione.items(),
-        key=lambda x: x[1].get("name", "").lower(),
-    )
+    canali_ordinati = sorted(dati_regione.items(), key=lambda x: x[1].get("name", "").lower())
 
     for c_id, ch in canali_ordinati:
-        gruppo = traduci_gruppo(ch.get("group", "Altro"))
-        righe_output.extend([
+        nome = ch.get("name", "Sconosciuto")
+        righe.extend([
             formatta_extinf(
-                c_id,
-                c_id,
-                ch.get("chno"),
-                ch.get("name", "Sconosciuto"),
-                ch.get("logo", ""),
-                gruppo,
-                ch.get("name", "Sconosciuto"),
+                c_id, c_id, ch.get("chno"), nome, ch.get("logo", ""),
+                traduci_gruppo(ch.get("group", "Altro")), nome,
             ),
             f"https://jmp2.uk/plu-{c_id}.m3u8\n",
         ])
 
     nome_file = f"plutotv_{REGIONE_TARGET}.m3u"
-    scrivi_file_m3u(nome_file, "".join(righe_output))
+    scrivi_file_m3u(nome_file, "".join(righe))
     logger.info(f"Pluto TV Italia: generati {len(canali_ordinati)} canali.")
     return nome_file
 
@@ -350,38 +326,31 @@ def genera_m3u_plex_it():
         logger.warning("Plex: impossibile ottenere il token anonimo.")
         return None
 
-    righe_output = [
+    righe = [
         f'#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/Plex/{REGIONE_TARGET}.xml.gz"\n'
     ]
     lista_canali = []
 
     for c_id, ch in dati["channels"].items():
         if REGIONE_TARGET in ch.get("regions", []):
-            gruppo_grezzo = ch.get("group") or NOME_PAESE
-            gruppo = traduci_gruppo(gruppo_grezzo)
-            nome_canale = ch.get("name", "Sconosciuto")
+            gruppo = traduci_gruppo(ch.get("group") or NOME_PAESE)
+            nome = ch.get("name", "Sconosciuto")
             extinf = formatta_extinf(
-                c_id,
-                c_id,
-                ch.get("chno"),
-                nome_canale,
-                ch.get("logo", ""),
-                gruppo,
-                nome_canale,
+                c_id, c_id, ch.get("chno"), nome, ch.get("logo", ""), gruppo, nome,
             )
             url_stream = f"https://epg.provider.plex.tv/library/parts/{c_id}/?X-Plex-Token={token}\n"
-            lista_canali.append((nome_canale.lower(), extinf, url_stream))
+            lista_canali.append((nome.lower(), extinf, url_stream))
 
     if not lista_canali:
-        logger.warning(f"Plex: nessun canale trovato per la regione '{REGIONE_TARGET}'.")
+        logger.warning(f"Plex: nessun canale trovato per '{REGIONE_TARGET}'.")
         return None
 
     lista_canali.sort(key=lambda x: x[0])
     for _, extinf, url in lista_canali:
-        righe_output.extend([extinf, url])
+        righe.extend([extinf, url])
 
     nome_file = f"plex_{REGIONE_TARGET}.m3u"
-    scrivi_file_m3u(nome_file, "".join(righe_output))
+    scrivi_file_m3u(nome_file, "".join(righe))
     logger.info(f"Plex Italia: generati {len(lista_canali)} canali.")
     return nome_file
 
@@ -403,39 +372,29 @@ def genera_m3u_samsungtvplus_it():
         logger.warning(f"Samsung TV Plus: nessun canale trovato per '{REGIONE_TARGET}'.")
         return None
 
-    righe_output = [
+    righe = [
         f'#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/{REGIONE_TARGET}.xml.gz"\n'
     ]
-
-    canali_ordinati = sorted(
-        dati_regione.items(),
-        key=lambda x: x[1].get("name", "").lower(),
-    )
+    canali_ordinati = sorted(dati_regione.items(), key=lambda x: x[1].get("name", "").lower())
 
     for c_id, ch in canali_ordinati:
-        gruppo = traduci_gruppo(ch.get("group", "Altro"))
-        nome_canale = ch.get("name", "Sconosciuto")
-        righe_output.extend([
+        nome = ch.get("name", "Sconosciuto")
+        righe.extend([
             formatta_extinf(
-                c_id,
-                c_id,
-                ch.get("chno"),
-                nome_canale,
-                ch.get("logo", ""),
-                gruppo,
-                nome_canale,
+                c_id, c_id, ch.get("chno"), nome, ch.get("logo", ""),
+                traduci_gruppo(ch.get("group", "Altro")), nome,
             ),
             f"https://jmp2.uk/{template_slug.replace('{id}', c_id)}\n",
         ])
 
     nome_file = f"samsungtvplus_{REGIONE_TARGET}.m3u"
-    scrivi_file_m3u(nome_file, "".join(righe_output))
+    scrivi_file_m3u(nome_file, "".join(righe))
     logger.info(f"Samsung TV Plus Italia: generati {len(canali_ordinati)} canali.")
     return nome_file
 
 
 def genera_m3u_pinoz(file_sorgente):
-    """Step finale: unisce i canali nell'ordine di file_sorgente in un unico file pinoz.m3u."""
+    """Unisce i canali nell'ordine di file_sorgente in pinoz.m3u."""
     logger.info(f"Avvio generazione file unificato {FILE_UNICO_PINOZ}...")
     voci_uniche = []
     url_visti = set()
@@ -452,11 +411,11 @@ def genera_m3u_pinoz(file_sorgente):
         logger.warning("Nessun canale disponibile per creare pinoz.m3u.")
         return None
 
-    righe_output = [f'#EXTM3U url-tvg="{URL_EPG_IT}" url-tvg-url="{URL_EPG_IT}"\n']
+    righe = [f'#EXTM3U url-tvg="{URL_EPG_IT}" url-tvg-url="{URL_EPG_IT}"\n']
     for extinf, url in voci_uniche:
-        righe_output.extend([extinf, url])
+        righe.extend([extinf, url])
 
-    scrivi_file_m3u(FILE_UNICO_PINOZ, "".join(righe_output))
+    scrivi_file_m3u(FILE_UNICO_PINOZ, "".join(righe))
     logger.info(f"Generato {FILE_UNICO_PINOZ} con {len(voci_uniche)} canali totali.")
     return FILE_UNICO_PINOZ
 
@@ -470,7 +429,6 @@ def main():
     file_generati = set()
     playlist_sorgente = []
 
-    # 1. Prima scarica e inserisce la lista esterna
     try:
         file_esterno = genera_m3u_esterna_cm()
         if file_esterno:
@@ -479,7 +437,6 @@ def main():
     except Exception as e:
         logger.error(f"Errore durante il download della lista esterna: {e}")
 
-    # 2. Poi esegue i generatori dei servizi
     generatori = [
         genera_m3u_pluto_it,
         genera_m3u_plex_it,
@@ -495,7 +452,6 @@ def main():
         except Exception as e:
             logger.error(f"Errore durante l'esecuzione di {funzione_generatore.__name__}: {e}")
 
-    # 3. Step finale: genera pinoz.m3u partendo dalla lista esterna seguita dai servizi
     try:
         file_pinoz = genera_m3u_pinoz(playlist_sorgente)
         if file_pinoz:
@@ -503,7 +459,6 @@ def main():
     except Exception as e:
         logger.error(f"Errore durante la generazione di {FILE_UNICO_PINOZ}: {e}")
 
-    # Elimina eventuali file obsoleti non più generati
     file_obsoleti = file_precedenti - file_generati
     if file_obsoleti:
         logger.info(f"Pulizia di {len(file_obsoleti)} file obsoleti...")
