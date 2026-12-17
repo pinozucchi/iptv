@@ -28,11 +28,12 @@ REGIONE_TARGET = "it"
 NOME_PAESE = "Italia"
 
 URL_EPG_IT = ",".join([
-    "https://epg-guide.com/wltv.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
-    "https://iptv-epg.org/files/epg-tjnjhcusad.xml.gz",
-    "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/it.xml.gz",
-    "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/SamsungTVPlus/it.xml.gz",
+     "https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/epgs/pinoz.xml.gz"
+#    "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
+#    "https://epg-guide.com/wltv.gz",
+#    "https://iptv-epg.org/files/epg-tjnjhcusad.xml.gz",
+#    "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/it.xml.gz",
+#    "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/SamsungTVPlus/it.xml.gz",
 ])
 
 MAPPA_GRUPPI_IT = {
