@@ -101,7 +101,7 @@ def main():
         print("Stopping process: could not load tvg-id filter from playlists/pinoz.m3u.")
         return
 
-    master_root = ET.Element('tv', {"generator-info-name": "BuddyChewChew-Light-GZ-Only"})
+    master_root = ET.Element('tv', {"generator-info-name": "pinoz"})
     seen_channels = set()
     kept_programmes = 0
 
