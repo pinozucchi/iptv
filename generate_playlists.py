@@ -334,7 +334,7 @@ def genera_m3u_pinoz(contenuti_sorgente):
 
 def main():
     assicura_cartella_output()
-    prefissi = ("esterna_", "plutotv_", "plex_", "samsungtvplus_", "pinoz")
+    prefissi = ("esterna_", "plutotv_", "samsungtvplus_", "pinoz")
     file_precedenti = fotografa_file(prefissi)
     file_generati = set()
     contenuti_sorgente = []
