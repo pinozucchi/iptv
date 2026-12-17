@@ -43,14 +43,6 @@ jobs:
           URL_LISTA_ESTERNA_CM: ${{ secrets.URL_LISTA_ESTERNA_CM }}
         run: python generate_playlists.py
 
-      - name: Fix Tubi EPG URL (The TiviMate Fix)
-        run: |
-          GITHUB_RAW_URL="https://raw.githubusercontent.com/${{ github.repository }}/main/playlists/tubi_epg.xml"
-          echo "Updating M3U to use full EPG URL: $GITHUB_RAW_URL"
-          if [ -f "playlists/tubi_all.m3u" ]; then
-            sed -i "s|url-tvg=\"tubi_epg.xml\"|url-tvg=\"$GITHUB_RAW_URL\"|g" playlists/tubi_all.m3u
-          fi
-
       - name: Commit and Push Changes
         run: |
           git config --global user.name 'github-actions[bot]'
