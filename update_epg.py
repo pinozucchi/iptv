@@ -12,10 +12,10 @@ except ImportError:
 
 # Settings
 NAME = "pinoz"
-M3U_URL = "https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/playlists/pinoz.m3u"
 
 # Paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+M3U_FILE = os.path.join(BASE_DIR, "playlists", "pinoz.m3u")
 OUTPUT_DIR = os.path.join(BASE_DIR, "epgs")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -23,26 +23,28 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 OUTPUT_FILE_GZ = os.path.join(OUTPUT_DIR, f"{NAME}.xml.gz")
 
 URLS = [
-    'https://epg-guide.com/wltv.gz',
     'https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz',
+    'https://epg-guide.com/wltv.gz',
     'https://iptv-epg.org/files/epg-tjnjhcusad.xml.gz',
     'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/it.xml.gz',
     'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/SamsungTVPlus/it.xml.gz'
 ]
 
-def get_tvg_ids_from_m3u(url):
-    """Scarica la playlist M3U ed estrae l'insieme dei tvg-id validi."""
+def get_tvg_ids_from_m3u(file_path):
+    """Legge la playlist M3U locale ed estrae l'insieme dei tvg-id validi."""
     tvg_ids = set()
-    print(f"Downloading M3U filter from: {url}")
+    print(f"Reading local M3U filter from: {file_path}")
+    if not os.path.isfile(file_path):
+        print(f"  ! Local M3U file not found: {file_path}")
+        return None
+
     try:
-        response = requests.get(url, timeout=30)
-        if response.status_code != 200:
-            print(f"  ! Failed to download M3U: HTTP {response.status_code}")
-            return None
+        with open(file_path, "r", encoding="utf-8", errors="replace") as f:
+            content = f.read()
 
         # Estrae tvg-id="valore" ignorando eventuali spazi o valori vuoti
         pattern = re.compile(r'tvg-id="([^"]+)"')
-        for val in pattern.findall(response.text):
+        for val in pattern.findall(content):
             cleaned = val.strip()
             if cleaned:
                 tvg_ids.add(cleaned)
@@ -50,7 +52,7 @@ def get_tvg_ids_from_m3u(url):
         print(f"Mapped {len(tvg_ids)} unique tvg-id values from playlist.")
         return tvg_ids
     except Exception as e:
-        print(f"  ! Error fetching M3U: {e}")
+        print(f"  ! Error reading M3U file: {e}")
         return None
 
 def sanitize_xml_bytes(content):
@@ -93,10 +95,10 @@ def fetch_and_parse(url):
         return None
 
 def main():
-    valid_ids = get_tvg_ids_from_m3u(M3U_URL)
+    valid_ids = get_tvg_ids_from_m3u(M3U_FILE)
 
     if not valid_ids:
-        print("Stopping process: could not load tvg-id filter from pinoz.m3u.")
+        print("Stopping process: could not load tvg-id filter from playlists/pinoz.m3u.")
         return
 
     master_root = ET.Element('tv', {"generator-info-name": "BuddyChewChew-Light-GZ-Only"})
