@@ -6,10 +6,10 @@ This repository automatically generates M3U playlist files for various free ad-s
 
 ## 🟢 Service Status & Playlist URLs
 
-| Service | Status | Region Support | Playlist URL (M3U) | EPG / Guide Source |
+| Service | Status | Region Support | EPG / Guide Source |
 | :--- | :--- | :--- | :--- | :--- |
-| **Pluto TV** | ✅ Online | IT | `plutotv_all.m3u` | `i.mjh.nz` (Auto-embedded) |
-| **Samsung TV Plus** | ✅ Online | IT | `samsungtvplus_all.m3u` | `i.mjh.nz` (Auto-embedded) |
+| **Pluto TV** | ✅ Online | IT | `i.mjh.nz` (Auto-embedded) |
+| **Samsung TV Plus** | ✅ Online | IT | `i.mjh.nz` (Auto-embedded) |
 
 
 ---
