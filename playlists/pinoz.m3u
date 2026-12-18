@@ -1,8 +1,8 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/epgs/pinoz.xml.gz" url-tvg-url="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/epgs/pinoz.xml.gz"
 #EXTINF:-1 tvg-id="Rai1.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_1.png" group-title="Rai",Rai 1
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&forceUserAgent=rainet/4.0.5
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Rai2.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_2.png" group-title="Rai",Rai 2
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7&forceUserAgent=HbbTV/1.6.1
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Rai3.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_3.png" group-title="Rai",Rai 3
 https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Rete.4.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rete_4.png" group-title="Mediaset",Rete 4
