@@ -1,37 +1,37 @@
-#EXTM3U url-tvg="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/epgs/pinoz.xml.gz" url-tvg-url="https://raw.githubusercontent.com/pinozucchi/iptv/epgs/pinoz.xml.gz"
+#EXTM3U url-tvg="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/epgs/pinoz.xml.gz" url-tvg-url="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/epgs/pinoz.xml.gz"
 #EXTINF:-1 tvg-id="Rai1.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_1.png" group-title="Rai",Rai 1
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Rai2.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_2.png" group-title="Rai",Rai 2
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Rai3.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_3.png" group-title="Rai",Rai 3
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7&forceUserAgent=raiplayappletv
-#EXTINF:-1 tvg-id="Rete.4.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rete_4.png" group-title="Mediaset",Rete 4
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7&&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="Rete.4.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rete4.png" group-title="Mediaset",Rete 4
 https://live02-seg.msf.cdn.mediaset.net/live/ch-r4/r4-clr.isml/index.m3u8
-#EXTINF:-1 tvg-id="Canale.5.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Canale_5.png" group-title="Mediaset",Canale 5
+#EXTINF:-1 tvg-id="Canale.5.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Canale5.png" group-title="Mediaset",Canale 5
 https://live02-seg.msf.cdn.mediaset.net/live/ch-c5/c5-clr.isml/index.m3u8
-#EXTINF:-1 tvg-id="Italia.1.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Italia_1.png" group-title="Mediaset",Italia 1
+#EXTINF:-1 tvg-id="Italia.1.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Italia1.png" group-title="Mediaset",Italia 1
 https://live02-seg.msf.cdn.mediaset.net/live/ch-i1/i1-clr.isml/index.m3u8
-#EXTINF:-1 tvg-id="LA7.HD.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/La_7.png" group-title="La7",La 7
+#EXTINF:-1 tvg-id="LA7.HD.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/LA7.png" group-title="La7",La 7
 https://jmp2.uk/stvp-ITBD1500002NL
-#EXTINF:-1 tvg-id="TV8.HD.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Tv_8.png" group-title="Sky",Tv 8
+#EXTINF:-1 tvg-id="TV8.HD.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Tv8.png" group-title="Sky",Tv 8
 https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11223/tv8web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556
 #EXTINF:-1 tvg-id="Nove.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Nove.png" group-title="Discovery",Nove
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/NOVE/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="rai4k" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_4K.png" group-title="Rai",Rai 4K
 https://raievent10-elem-live.akamaized.net/hls/live/619189/raievent10/raievent10/playlist.m3u8
 #EXTINF:-1 tvg-id="Rai4.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_4.png" group-title="Rai",Rai 4
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Rai5.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_5.png" group-title="Rai",Rai 5
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="RaiMovie.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Movie.png" group-title="Rai",Rai Movie
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="RaiPremium.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Premium.png" group-title="Rai",Rai Premium
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="rsila1" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/RSI_LA_1.png" group-title="Rsi",RSI LA 1
 http://102.129.186.182:81/rsi1/index.m3u8
 #EXTINF:-1 tvg-id="rsila2" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/RSI_LA_2.png" group-title="Rsi",RSI LA 2
 http://102.129.186.182:81/rsi2/index.m3u8
-#EXTINF:-1 tvg-id="20.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/20_Mediaset.png" group-title="Mediaset",20 Mediaset
+#EXTINF:-1 tvg-id="20.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/20Mediaset.png" group-title="Mediaset",20 Mediaset
 https://live02-seg.msf.cdn.mediaset.net/live/ch-lb/lb-clr.isml/index.m3u8
 #EXTINF:-1 tvg-id="Iris.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Iris.png" group-title="Mediaset",Iris
 https://live02-seg.msf.cdn.mediaset.net/live/ch-ki/ki-clr.isml/index.m3u8
@@ -41,31 +41,31 @@ https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11219/cieloweb/master.m3u8
 https://live02-seg.msf.cdn.mediaset.net/live/ch-ts/ts-clr.isml/index.m3u8
 #EXTINF:-1 tvg-id="Real.Time.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Real_Time.png" group-title="Discovery",Real Time
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/REALTIME/CMAF/index.m3u8
-#EXTINF:-1 tvg-id="LA7.CINEMA.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/La7_Cinema.png" group-title="La7",La7 Cinema
+#EXTINF:-1 tvg-id="LA7.CINEMA.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/LA7CINEMA.png" group-title="La7",La7 Cinema
 https://d15umi5iaezxgx.cloudfront.net/HBBTV/LA7D/DASH/Live.mpd
-#EXTINF:-1 tvg-id="La.5.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/La_5.png" group-title="Mediaset",La 5
+#EXTINF:-1 tvg-id="La.5.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/La5.png" group-title="Mediaset",La 5
 https://live02-seg.msf.cdn.mediaset.net/live/ch-ka/ka-clr.isml/index.m3u8
 #EXTINF:-1 tvg-id="Cine34.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Cine34.png" group-title="Mediaset",Cine34
 https://live02-seg.msf.cdn.mediaset.net/live/ch-b6/b6-clr.isml/index.m3u8
 #EXTINF:-1 tvg-id="Focus.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Focus.png" group-title="Mediaset",Focus
 https://live02-seg.msf.cdn.mediaset.net/live/ch-fu/fu-clr.isml/index.m3u8
-#EXTINF:-1 tvg-id="Discovery.Channel.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Discovery_Channel.png" group-title="Discovery",Discovery Channel
+#EXTINF:-1 tvg-id="Discovery.Channel.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Discovery.png" group-title="Discovery",Discovery
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DISCOVERYCHANNEL/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="DMAX.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/DMAX.png" group-title="Discovery",DMAX
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DMAX/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="RaiStoria.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Storia.png" group-title="Rai",Rai Storia
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Italiana.png" group-title="Rai",Rai Italiana
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=7&forceUserAgent=raiplayappletv
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=7&&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Italia.2.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Italia_2.png" group-title="Mediaset",Italia 2
 https://live02-seg.msf.cdn.mediaset.net/live/ch-i2/i2-clr.isml/index.m3u8
 #EXTINF:-1 tvg-id="Mediaset.Extra.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Mediaset_Extra.png" group-title="Mediaset",Mediaset Extra
 https://live02-seg.msf.cdn.mediaset.net/live/ch-kq/kq-clr.isml/index.m3u8
-#EXTINF:-1 tvg-id="Top.Crime.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Top_Crime.png" group-title="Mediaset",Top Crime
+#EXTINF:-1 tvg-id="Top.Crime.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/TOPcrime.png" group-title="Mediaset",Top Crime
 https://live02-seg.msf.cdn.mediaset.net/live/ch-lt/lt-clr.isml/index.m3u8
 #EXTINF:-1 tvg-id="RaiNews24.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_News_24.png" group-title="Rai",Rai News 24
 https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
-#EXTINF:-1 tvg-id="TGCom.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/TGCOM_24.png" group-title="Mediaset",TGCOM 24
+#EXTINF:-1 tvg-id="TGCom.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/TGCOM24.png" group-title="Mediaset",TGCOM 24
 https://d3k8wzt41aflvx.cloudfront.net/TGCOM24/Live.m3u8
 #EXTINF:-1 tvg-id="Sky.TG24.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Sky_TG24.png" group-title="Sky",Sky TG24
 https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/12221/web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556
@@ -73,13 +73,13 @@ https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/12221/web/master.m3u8?hdnt
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/FOODNETWORK/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="Giallo.TV.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Giallo.png" group-title="Discovery",Giallo
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/GIALLO/CMAF/index.m3u8
-#EXTINF:-1 tvg-id="HGTV.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/HGTV_–_Home_&_Garden_Tv.png" group-title="Discovery",HGTV – Home & Garden Tv
+#EXTINF:-1 tvg-id="HGTV.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/HGTV_–_Home&Garden.png" group-title="Discovery",HGTV – Home & Garden Tv
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/HGTV/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="Motor.Trend.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Discovery_Turbo.png" group-title="Discovery",Discovery Turbo
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="RaiSport.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Sport.png" group-title="Rai",Rai Sport
-https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7&forceUserAgent=raiplayappletv
-#EXTINF:-1 tvg-id="Eurosport.Italia.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Sport_Italia.png" group-title="Sport",Sport Italia
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7&&forceUserAgent=raiplayappletv
+#EXTINF:-1 tvg-id="Eurosport.Italia.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/SPORTITALIA.png" group-title="Sport",Sport Italia
 https://origin-004.b-cdn.net/sportitalia/sihd_abr2/origin/sihd_1080p/chunks.m3u8
 #EXTINF:-1 tvg-id="sportitaliasolocalcio" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Sportitalia_SOLOCALCIO.png" group-title="Sport",Sportitalia SOLOCALCIO
 https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8
