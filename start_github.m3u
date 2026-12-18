@@ -55,7 +55,7 @@ https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out
 https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DMAX/CMAF/index.m3u8
 #EXTINF:-1 tvg-id="RaiStoria.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Storia.png" group-title="Rai",Rai Storia
 https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=7&forceUserAgent=raiplayappletv
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Italiana.svg" group-title="Rai",Rai Italiana
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Rai_Italiana.png" group-title="Rai",Rai Italiana
 https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=7&forceUserAgent=raiplayappletv
 #EXTINF:-1 tvg-id="Italia.2.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Italia_2.png" group-title="Mediaset",Italia 2
 https://live02-seg.msf.cdn.mediaset.net/live/ch-i2/i2-clr.isml/index.m3u8
@@ -95,7 +95,7 @@ http://88.212.7.14/live/sport1_hun/index.m3u8
 http://88.212.7.14/live/sport2_hun/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Sport_(Slovakia).png" group-title="Sport",Sport (Slovakia)
 http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/UEFA_Champions_League.svg" group-title="Sport",UEFA Champions League
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/UEFA_Champions_League.png" group-title="Sport",UEFA Champions League
 https://jmp2.uk/plu-65ea8b928145cb0008509426.m3u8
 #EXTINF:-1 tvg-id="Milan.TV.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/MILAN_TV.png" group-title="Sport",MILAN TV
 http://team-tv.co:81/milan/index.m3u8
@@ -113,7 +113,7 @@ http://470e2b86.edemist.com/iptv/L4Q4GNSU2XM6T5/7323/index.m3u8
 http://470e2b86.edemist.com/iptv/L4Q4GNSU2XM6T5/2523/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/Sport_TV_1_HD_PT.png" group-title="Sport",Sport TV 1 HD PT
 http://470e2b86.edemist.com/iptv/L4Q4GNSU2XM6T5/2525/index.m3u8
-#EXTINF:-1 tvg-id="Sky.Sport.24.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/SKY_SPORT_24.svg" group-title="Sport",SKY SPORT 24
+#EXTINF:-1 tvg-id="Sky.Sport.24.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/SKY_SPORT_24.png" group-title="Sport",SKY SPORT 24
 https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11222/skysportweb/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556
 #EXTINF:-1 tvg-id="SuperTennis.HD.it" tvg-logo="https://raw.githubusercontent.com/pinozucchi/iptv/refs/heads/main/logos/SuperTennis.png" group-title="Sport",SuperTennis
 https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/outgest/aa3673f1-e178-44a9-a947-ef41db73211a/manifest.m3u8
